@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-fiber-auth-lantern
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init lantern-auth
+      fi
+      go mod tidy
+      go build -o lantern-auth .
+    startCommand: ./lantern-auth

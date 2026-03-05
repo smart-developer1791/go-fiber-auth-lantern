@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lantern Festival - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap");
+      .font-chinese {
+        font-family: "Ma Shan Zheng", cursive;
+      }
+      .font-serif-cn {
+        font-family: "Noto Serif SC", serif;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen overflow-x-hidden bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900"
+  >
+    <!-- Full Screen SVG Background -->
+    <svg
+      class="fixed inset-0 w-full h-full"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <!-- Moon Glow Gradient -->
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef3c7" />
+          <stop offset="40%" stop-color="#fcd34d" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Lantern Gradient Red -->
+        <linearGradient id="lanternRed" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fca5a5" />
+          <stop offset="50%" stop-color="#dc2626" />
+          <stop offset="100%" stop-color="#991b1b" />
+        </linearGradient>
+
+        <!-- Lantern Gradient Gold -->
+        <linearGradient id="lanternGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="50%" stop-color="#f59e0b" />
+          <stop offset="100%" stop-color="#b45309" />
+        </linearGradient>
+
+        <!-- Inner Glow -->
+        <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3" />
+        </radialGradient>
+
+        <!-- Water Reflection Gradient -->
+        <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+
+        <!-- Cloud Pattern -->
+        <filter id="cloudBlur">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+        </filter>
+
+        <!-- Glow Filter -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+          <feMerge>
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <!-- Strong Glow -->
+        <filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="8" result="coloredBlur" />
+          <feMerge>
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Night Sky Background -->
+      <rect width="100%" height="100%" fill="url(#waterGradient)" />
+
+      <!-- Stars -->
+      <g class="stars">
+        <circle cx="10%" cy="15%" r="1" fill="#fff" opacity="0.8">
+          <animate
+            attributeName="opacity"
+            values="0.8;0.3;0.8"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="25%" cy="8%" r="1.5" fill="#fff" opacity="0.6">
+          <animate
+            attributeName="opacity"
+            values="0.6;0.2;0.6"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="40%" cy="20%" r="1" fill="#fff" opacity="0.7">
+          <animate
+            attributeName="opacity"
+            values="0.7;0.3;0.7"
+            dur="2.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="60%" cy="12%" r="1.2" fill="#fff" opacity="0.5">
+          <animate
+            attributeName="opacity"
+            values="0.5;0.1;0.5"
+            dur="3.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="75%" cy="18%" r="1" fill="#fff" opacity="0.9">
+          <animate
+            attributeName="opacity"
+            values="0.9;0.4;0.9"
+            dur="2s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="85%" cy="5%" r="1.3" fill="#fff" opacity="0.6">
+          <animate
+            attributeName="opacity"
+            values="0.6;0.2;0.6"
+            dur="4.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="15%" cy="25%" r="0.8" fill="#fff" opacity="0.7">
+          <animate
+            attributeName="opacity"
+            values="0.7;0.2;0.7"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="92%" cy="22%" r="1" fill="#fff" opacity="0.5">
+          <animate
+            attributeName="opacity"
+            values="0.5;0.1;0.5"
+            dur="2.8s"
+            repeatCount="indefinite"
+          />
+        </circle>
+      </g>
+
+      <!-- Full Moon -->
+      <g transform="translate(85%, 12%)">
+        <circle r="80" fill="url(#moonGlow)" filter="url(#strongGlow)">
+          <animate
+            attributeName="r"
+            values="80;85;80"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle r="50" fill="#fef3c7" />
+        <!-- Moon Craters -->
+        <circle cx="-15" cy="-10" r="8" fill="#fde68a" opacity="0.5" />
+        <circle cx="20" cy="15" r="12" fill="#fcd34d" opacity="0.4" />
+        <circle cx="5" cy="-25" r="6" fill="#fde68a" opacity="0.3" />
+      </g>
+
+      <!-- Auspicious Clouds -->
+      <g filter="url(#cloudBlur)" opacity="0.3">
+        <path
+          d="M-50,200 Q0,180 50,200 Q100,220 150,200 Q200,180 250,200"
+          fill="none"
+          stroke="#c4b5fd"
+          stroke-width="30"
+        >
+          <animate
+            attributeName="d"
+            values="M-50,200 Q0,180 50,200 Q100,220 150,200 Q200,180 250,200;
+                            M-50,210 Q0,190 50,210 Q100,230 150,210 Q200,190 250,210;
+                            M-50,200 Q0,180 50,200 Q100,220 150,200 Q200,180 250,200"
+            dur="15s"
+            repeatCount="indefinite"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0;100,0;0,0"
+            dur="60s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </g>
+
+      <g filter="url(#cloudBlur)" opacity="0.2">
+        <path
+          d="M800,150 Q850,130 900,150 Q950,170 1000,150"
+          fill="none"
+          stroke="#a78bfa"
+          stroke-width="25"
+        >
+          <animate
+            attributeName="d"
+            values="M800,150 Q850,130 900,150 Q950,170 1000,150;
+                            M800,160 Q850,140 900,160 Q950,180 1000,160;
+                            M800,150 Q850,130 900,150 Q950,170 1000,150"
+            dur="12s"
+            repeatCount="indefinite"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0;-80,0;0,0"
+            dur="45s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </g>
+
+      <!-- Floating Lantern 1 - Large -->
+      <g filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="150,300;155,280;150,300"
+          dur="6s"
+          repeatCount="indefinite"
+        />
+        <!-- Lantern Top -->
+        <rect x="135" y="280" width="30" height="8" rx="2" fill="#b45309" />
+        <!-- Lantern Body -->
+        <ellipse cx="150" cy="320" rx="25" ry="35" fill="url(#lanternRed)" />
+        <!-- Inner Glow -->
+        <ellipse cx="150" cy="320" rx="18" ry="28" fill="url(#innerGlow)" />
+        <!-- Ribs -->
+        <path
+          d="M150,285 L150,355"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+        />
+        <path
+          d="M130,320 Q150,300 170,320"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+          fill="none"
+        />
+        <path
+          d="M130,320 Q150,340 170,320"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+          fill="none"
+        />
+        <!-- Lantern Bottom -->
+        <rect x="140" y="350" width="20" height="6" rx="2" fill="#b45309" />
+        <!-- Tassel -->
+        <line
+          x1="150"
+          y1="356"
+          x2="150"
+          y2="385"
+          stroke="#dc2626"
+          stroke-width="2"
+        >
+          <animate
+            attributeName="x2"
+            values="150;153;147;150"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <circle cx="150" cy="388" r="4" fill="#fcd34d" />
+        <!-- Chinese Character -->
+        <text
+          x="150"
+          y="325"
+          font-size="16"
+          fill="#fef3c7"
+          text-anchor="middle"
+          class="font-chinese"
+        >
+          福
+        </text>
+      </g>
+
+      <!-- Floating Lantern 2 -->
+      <g filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="300,200;305,180;300,200"
+          dur="7s"
+          repeatCount="indefinite"
+        />
+        <rect x="290" y="180" width="24" height="6" rx="2" fill="#92400e" />
+        <ellipse cx="302" cy="212" rx="20" ry="28" fill="url(#lanternGold)" />
+        <ellipse cx="302" cy="212" rx="14" ry="20" fill="url(#innerGlow)" />
+        <path
+          d="M302,182 L302,240"
+          stroke="#b45309"
+          stroke-width="1"
+          opacity="0.4"
+        />
+        <rect x="294" y="238" width="16" height="5" rx="2" fill="#92400e" />
+        <line
+          x1="302"
+          y1="243"
+          x2="302"
+          y2="268"
+          stroke="#f59e0b"
+          stroke-width="2"
+        >
+          <animate
+            attributeName="x2"
+            values="302;305;299;302"
+            dur="2.5s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <circle cx="302" cy="270" r="3" fill="#fcd34d" />
+        <text
+          x="302"
+          y="216"
+          font-size="12"
+          fill="#fef3c7"
+          text-anchor="middle"
+          class="font-chinese"
+        >
+          喜
+        </text>
+      </g>
+
+      <!-- Floating Lantern 3 -->
+      <g filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="500,350;495,330;500,350"
+          dur="8s"
+          repeatCount="indefinite"
+        />
+        <rect x="482" y="330" width="36" height="10" rx="3" fill="#b45309" />
+        <ellipse cx="500" cy="380" rx="30" ry="42" fill="url(#lanternRed)" />
+        <ellipse cx="500" cy="380" rx="22" ry="32" fill="url(#innerGlow)" />
+        <path
+          d="M500,338 L500,422"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+        />
+        <path
+          d="M475,380 Q500,355 525,380"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+          fill="none"
+        />
+        <path
+          d="M475,380 Q500,405 525,380"
+          stroke="#991b1b"
+          stroke-width="1"
+          opacity="0.5"
+          fill="none"
+        />
+        <rect x="488" y="418" width="24" height="8" rx="3" fill="#b45309" />
+        <line
+          x1="500"
+          y1="426"
+          x2="500"
+          y2="460"
+          stroke="#dc2626"
+          stroke-width="2"
+        >
+          <animate
+            attributeName="x2"
+            values="500;504;496;500"
+            dur="3.5s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <circle cx="500" cy="464" r="5" fill="#fcd34d" />
+        <text
+          x="500"
+          y="386"
+          font-size="20"
+          fill="#fef3c7"
+          text-anchor="middle"
+          class="font-chinese"
+        >
+          春
+        </text>
+      </g>
+
+      <!-- Floating Lantern 4 - Small -->
+      <g filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="700,250;702,235;700,250"
+          dur="5s"
+          repeatCount="indefinite"
+        />
+        <rect x="692" y="235" width="16" height="5" rx="1" fill="#92400e" />
+        <ellipse cx="700" cy="258" rx="14" ry="20" fill="url(#lanternGold)" />
+        <ellipse cx="700" cy="258" rx="10" ry="14" fill="url(#innerGlow)" />
+        <rect x="694" y="276" width="12" height="4" rx="1" fill="#92400e" />
+        <line
+          x1="700"
+          y1="280"
+          x2="700"
+          y2="298"
+          stroke="#f59e0b"
+          stroke-width="1.5"
+        >
+          <animate
+            attributeName="x2"
+            values="700;702;698;700"
+            dur="2s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <circle cx="700" cy="300" r="2.5" fill="#fcd34d" />
+      </g>
+
+      <!-- Floating Lantern 5 -->
+      <g filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="850,400;848,380;850,400"
+          dur="9s"
+          repeatCount="indefinite"
+        />
+        <rect x="835" y="380" width="30" height="8" rx="2" fill="#b45309" />
+        <ellipse cx="850" cy="420" rx="25" ry="35" fill="url(#lanternRed)" />
+        <ellipse cx="850" cy="420" rx="18" ry="26" fill="url(#innerGlow)" />
+        <rect x="840" y="452" width="20" height="6" rx="2" fill="#b45309" />
+        <line
+          x1="850"
+          y1="458"
+          x2="850"
+          y2="486"
+          stroke="#dc2626"
+          stroke-width="2"
+        >
+          <animate
+            attributeName="x2"
+            values="850;853;847;850"
+            dur="2.8s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <circle cx="850" cy="489" r="4" fill="#fcd34d" />
+        <text
+          x="850"
+          y="425"
+          font-size="16"
+          fill="#fef3c7"
+          text-anchor="middle"
+          class="font-chinese"
+        >
+          灯
+        </text>
+      </g>
+
+      <!-- Floating Lantern 6 - Background -->
+      <g filter="url(#glow)" opacity="0.6">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="50,450;52,435;50,450"
+          dur="10s"
+          repeatCount="indefinite"
+        />
+        <ellipse cx="60" cy="475" rx="18" ry="25" fill="url(#lanternRed)" />
+        <ellipse cx="60" cy="475" rx="12" ry="17" fill="url(#innerGlow)" />
+      </g>
+
+      <!-- Floating Lantern 7 - Background -->
+      <g filter="url(#glow)" opacity="0.5">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="950,150;948,135;950,150"
+          dur="7.5s"
+          repeatCount="indefinite"
+        />
+        <ellipse cx="960" cy="170" rx="15" ry="22" fill="url(#lanternGold)" />
+        <ellipse cx="960" cy="170" rx="10" ry="15" fill="url(#innerGlow)" />
+      </g>
+
+      <!-- Pagoda Silhouette -->
+      <g transform="translate(50, 520)" fill="#1e1b4b" opacity="0.8">
+        <!-- Base Level -->
+        <path d="M0,80 L20,60 L25,60 L25,80 L75,80 L75,60 L80,60 L100,80 Z" />
+        <!-- Second Level -->
+        <path d="M10,60 L25,45 L30,45 L30,60 L70,60 L70,45 L75,45 L90,60 Z" />
+        <!-- Third Level -->
+        <path d="M20,45 L35,30 L40,30 L40,45 L60,45 L60,30 L65,30 L80,45 Z" />
+        <!-- Top Level -->
+        <path d="M30,30 L45,15 L50,15 L55,15 L70,30 Z" />
+        <!-- Spire -->
+        <path d="M48,15 L50,0 L52,15 Z" />
+      </g>
+
+      <!-- Bridge Silhouette -->
+      <g transform="translate(750, 560)" fill="#1e1b4b" opacity="0.6">
+        <path d="M0,40 Q50,0 100,40 L100,50 L0,50 Z" />
+        <rect x="10" y="35" width="5" height="15" rx="1" />
+        <rect x="85" y="35" width="5" height="15" rx="1" />
+      </g>
+
+      <!-- Water Surface Line -->
+      <line
+        x1="0"
+        y1="580"
+        x2="100%"
+        y2="580"
+        stroke="#6366f1"
+        stroke-width="1"
+        opacity="0.3"
+      />
+
+      <!-- Water Reflections -->
+      <g opacity="0.3">
+        <ellipse cx="150" cy="620" rx="20" ry="5" fill="#fcd34d">
+          <animate
+            attributeName="rx"
+            values="20;25;20"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.3;0.5;0.3"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+        <ellipse cx="300" cy="610" rx="15" ry="4" fill="#f59e0b">
+          <animate
+            attributeName="rx"
+            values="15;20;15"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.2;0.4;0.2"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+        <ellipse cx="500" cy="630" rx="25" ry="6" fill="#fcd34d">
+          <animate
+            attributeName="rx"
+            values="25;32;25"
+            dur="3.5s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.3;0.5;0.3"
+            dur="3.5s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+        <ellipse cx="700" cy="615" rx="12" ry="3" fill="#f59e0b">
+          <animate
+            attributeName="rx"
+            values="12;16;12"
+            dur="4.5s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.2;0.35;0.2"
+            dur="4.5s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+        <ellipse cx="850" cy="625" rx="18" ry="5" fill="#fcd34d">
+          <animate
+            attributeName="rx"
+            values="18;24;18"
+            dur="3.2s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.25;0.45;0.25"
+            dur="3.2s"
+            repeatCount="indefinite"
+          />
+        </ellipse>
+      </g>
+
+      <!-- Fireflies -->
+      <g>
+        <circle r="3" fill="#fef08a" filter="url(#glow)">
+          <animate
+            attributeName="cx"
+            values="100;120;90;100"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="cy"
+            values="400;380;420;400"
+            dur="6s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0;1;1;0"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle r="2" fill="#fde047" filter="url(#glow)">
+          <animate
+            attributeName="cx"
+            values="400;380;420;400"
+            dur="7s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="cy"
+            values="300;280;320;300"
+            dur="9s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="1;0;0;1"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle r="2.5" fill="#fef08a" filter="url(#glow)">
+          <animate
+            attributeName="cx"
+            values="600;620;580;600"
+            dur="10s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="cy"
+            values="450;430;470;450"
+            dur="7s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.5;1;0.5;0"
+            dur="5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle r="2" fill="#fde047" filter="url(#glow)">
+          <animate
+            attributeName="cx"
+            values="800;780;820;800"
+            dur="9s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="cy"
+            values="350;330;370;350"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="0;0.8;0.8;0"
+            dur="4.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle r="1.5" fill="#fef08a" filter="url(#glow)">
+          <animate
+            attributeName="cx"
+            values="250;270;230;250"
+            dur="6s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="cy"
+            values="480;460;500;480"
+            dur="5s"
+            repeatCount="indefinite"
+          />
+          <animate
+            attributeName="opacity"
+            values="1;0.3;1;0.3"
+            dur="3.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+      </g>
+
+      <!-- Rising Wish Papers -->
+      <g opacity="0.6">
+        <rect
+          x="200"
+          y="500"
+          width="12"
+          height="18"
+          rx="1"
+          fill="#fecaca"
+          transform="rotate(-10 200 500)"
+        >
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0;5,-200;10,-400"
+            dur="15s"
+            repeatCount="indefinite"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="-10;10;-10"
+            dur="4s"
+            repeatCount="indefinite"
+            additive="sum"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.6;0.4;0"
+            dur="15s"
+            repeatCount="indefinite"
+          />
+        </rect>
+        <rect
+          x="450"
+          y="550"
+          width="10"
+          height="15"
+          rx="1"
+          fill="#fed7aa"
+          transform="rotate(5 450 550)"
+        >
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0;-3,-180;-8,-360"
+            dur="18s"
+            repeatCount="indefinite"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="5;-8;5"
+            dur="3.5s"
+            repeatCount="indefinite"
+            additive="sum"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.5;0.3;0"
+            dur="18s"
+            repeatCount="indefinite"
+          />
+        </rect>
+        <rect
+          x="650"
+          y="520"
+          width="8"
+          height="12"
+          rx="1"
+          fill="#fecaca"
+          transform="rotate(15 650 520)"
+        >
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0;8,-220;15,-440"
+            dur="20s"
+            repeatCount="indefinite"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="15;-5;15"
+            dur="5s"
+            repeatCount="indefinite"
+            additive="sum"
+          />
+          <animate
+            attributeName="opacity"
+            values="0.7;0.4;0"
+            dur="20s"
+            repeatCount="indefinite"
+          />
+        </rect>
+      </g>
+    </svg>
+
+    <!-- Login Form -->
+    <div
+      class="relative z-10 min-h-screen flex items-center justify-center p-4"
+      x-data="loginForm()"
+    >
+      <div class="w-full max-w-md">
+        <!-- Form Card -->
+        <div
+          class="backdrop-blur-xl bg-slate-900/60 rounded-3xl border border-amber-500/20 shadow-2xl shadow-amber-500/10 p-8 transform transition-all duration-500 hover:shadow-amber-500/20"
+        >
+          <!-- Header -->
+          <div class="text-center mb-8">
+            <div class="inline-block mb-4">
+              <svg width="60" height="80" viewBox="0 0 60 80" class="mx-auto">
+                <defs>
+                  <linearGradient
+                    id="formLantern"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stop-color="#fca5a5" />
+                    <stop offset="50%" stop-color="#dc2626" />
+                    <stop offset="100%" stop-color="#991b1b" />
+                  </linearGradient>
+                  <radialGradient id="formGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.9" />
+                    <stop
+                      offset="100%"
+                      stop-color="#f59e0b"
+                      stop-opacity="0.2"
+                    />
+                  </radialGradient>
+                </defs>
+                <rect
+                  x="18"
+                  y="5"
+                  width="24"
+                  height="8"
+                  rx="2"
+                  fill="#b45309"
+                />
+                <ellipse
+                  cx="30"
+                  cy="40"
+                  rx="22"
+                  ry="30"
+                  fill="url(#formLantern)"
+                />
+                <ellipse
+                  cx="30"
+                  cy="40"
+                  rx="16"
+                  ry="22"
+                  fill="url(#formGlow)"
+                />
+                <text
+                  x="30"
+                  y="46"
+                  font-size="18"
+                  fill="#fef3c7"
+                  text-anchor="middle"
+                  class="font-chinese"
+                >
+                  福
+                </text>
+                <rect
+                  x="22"
+                  y="68"
+                  width="16"
+                  height="5"
+                  rx="2"
+                  fill="#b45309"
+                />
+                <line
+                  x1="30"
+                  y1="73"
+                  x2="30"
+                  y2="80"
+                  stroke="#dc2626"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-amber-100 font-serif-cn mb-2">
+              Lantern Festival
+            </h1>
+            <p class="text-amber-200/60 text-sm">Welcome back, wanderer</p>
+          </div>
+
+          <!-- Error Message -->
+          <div
+            x-show="error"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform -translate-y-2"
+            x-transition:enter-end="opacity-100 transform translate-y-0"
+            class="mb-6 p-4 rounded-xl bg-red-500/20 border border-red-500/30 text-red-200 text-sm text-center"
+          >
+            <span x-text="error"></span>
+          </div>
+
+          <!-- Form -->
+          <form @submit.prevent="handleSubmit" class="space-y-6">
+            <!-- Email Field -->
+            <div class="space-y-2">
+              <label class="block text-amber-200/80 text-sm font-medium"
+                >Email</label
+              >
+              <div class="relative">
+                <input
+                  type="email"
+                  x-model="email"
+                  @blur="validateEmailField"
+                  :class="{'border-red-500/50': emailError, 'border-green-500/50': emailValid}"
+                  class="w-full px-4 py-3 bg-slate-800/50 border border-amber-500/20 rounded-xl text-amber-100 placeholder-amber-200/30 focus:outline-none focus:border-amber-500/50 focus:ring-2 focus:ring-amber-500/20 transition-all duration-300"
+                  placeholder="your@email.com"
+                />
+                <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                  <svg
+                    x-show="emailValid"
+                    class="w-5 h-5 text-green-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <svg
+                    x-show="emailError"
+                    class="w-5 h-5 text-red-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <p
+                x-show="emailError"
+                x-text="emailError"
+                class="text-red-400 text-xs mt-1"
+              ></p>
+            </div>
+
+            <!-- Password Field -->
+            <div class="space-y-2">
+              <label class="block text-amber-200/80 text-sm font-medium"
+                >Password</label
+              >
+              <div class="relative">
+                <input
+                  :type="showPassword ? 'text' : 'password'"
+                  x-model="password"
+                  class="w-full px-4 py-3 bg-slate-800/50 border border-amber-500/20 rounded-xl text-amber-100 placeholder-amber-200/30 focus:outline-none focus:border-amber-500/50 focus:ring-2 focus:ring-amber-500/20 transition-all duration-300"
+                  placeholder="Enter your password"
+                />
+                <button
+                  type="button"
+                  @click="showPassword = !showPassword"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-200/50 hover:text-amber-200 transition-colors"
+                >
+                  <svg
+                    x-show="!showPassword"
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                  <svg
+                    x-show="showPassword"
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              :disabled="loading"
+              class="w-full py-4 bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white font-semibold rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            >
+              <span x-show="!loading">Enter the Festival</span>
+              <span
+                x-show="loading"
+                class="flex items-center justify-center gap-2"
+              >
+                <svg
+                  class="animate-spin h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  />
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Entering...
+              </span>
+            </button>
+          </form>
+
+          <!-- Footer -->
+          <div class="mt-8 text-center">
+            <p class="text-amber-200/50 text-sm">
+              New to the festival?
+              <a
+                href="/register"
+                class="text-amber-400 hover:text-amber-300 font-medium transition-colors"
+              >
+                Register here
+              </a>
+            </p>
+          </div>
+
+          <!-- Demo Credentials -->
+          <div
+            class="mt-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20"
+          >
+            <p class="text-amber-200/70 text-xs text-center">
+              Demo: demo@lantern.festival / demo123456
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function loginForm() {
+        return {
+          email: "",
+          password: "",
+          showPassword: false,
+          loading: false,
+          error: "",
+          emailError: "",
+          emailValid: false,
+
+          validateEmailField() {
+            this.emailError = "";
+            this.emailValid = false;
+
+            if (!this.email) {
+              this.emailError = "Email is required";
+              return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.email)) {
+              this.emailError = "Invalid email format";
+              return;
+            }
+
+            this.emailValid = true;
+          },
+
+          async handleSubmit() {
+            this.error = "";
+            this.validateEmailField();
+
+            if (this.emailError) return;
+            if (!this.password) {
+              this.error = "Password is required";
+              return;
+            }
+
+            this.loading = true;
+
+            try {
+              const response = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email: this.email,
+                  password: this.password,
+                }),
+              });
+
+              const data = await response.json();
+
+              if (data.success) {
+                window.location.href = data.redirect;
+              } else {
+                this.error = data.message || "Login failed";
+              }
+            } catch (err) {
+              this.error = "Connection error. Please try again.";
+            } finally {
+              this.loading = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
